@@ -106,7 +106,7 @@ export default function ProductSearch({ isMobileView = false }: ProductSearchPro
           className="flex items-center gap-2 bg-gray-100 border border-gray-200 rounded-xl px-4 py-3 shadow-sm cursor-text"
         >
           <Search className="w-5 h-5 text-gray-500" />
-          <span className="text-gray-500 text-[15px]">Search...</span>
+          <span className="text-gray-500 text-[15px]">Search products...</span>
         </div>
 
         {/* Full Screen Mobile Modal */}

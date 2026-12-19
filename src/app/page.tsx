@@ -329,6 +329,28 @@ const [currentHousekeepingSlide, setCurrentHousekeepingSlide] = useState(0);
 
   // Banner Slider Logic using Keen Slider
   const [currentSlide, setCurrentSlide] = useState(0);
+  const featuredSliderRef = useRef<HTMLDivElement>(null);
+const featuredCount = Math.min(products.length, 12);
+
+useEffect(() => {
+  if (productsLoading || featuredCount === 0) return;
+
+  const el = featuredSliderRef.current;
+  if (!el) return;
+
+  const prevSnap = el.style.scrollSnapType;
+  el.style.scrollSnapType = "none";
+  el.scrollLeft = 0;
+
+  const raf = requestAnimationFrame(() => {
+    el.scrollLeft = 0;
+    el.style.scrollSnapType = prevSnap || "x mandatory";
+  });
+
+  return () => cancelAnimationFrame(raf);
+}, [featuredCount, productsLoading]);
+
+
   const [sliderRef2, instanceRef] = useKeenSlider<HTMLDivElement>({
     initial: 0,
     slideChanged(slider) {
@@ -862,34 +884,34 @@ const randomProducts = useMemo(() => {
 <CategoryRail categories={categories} loading={categoriesLoading} />
 
 
-       {/* Featured Products */}
-<section className="relative py-4 sm:py-24 overflow-hidden bg-white">
-
+{/* Featured Products */}
+<section className="relative py-4 sm:py-24 overflow-x-clip bg-white">
   {/* ===== LIGHT BACKGROUND GLOW (optimized) ===== */}
   <div className="absolute inset-0 pointer-events-none">
     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[110%] h-[420px] bg-gradient-to-b from-red-50 via-white/40 to-transparent blur-2xl" />
   </div>
 
-  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
+  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
     {/* ================= HEADER ================= */}
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-
       <div className="text-center md:text-left max-w-2xl mx-auto md:mx-0">
-
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-red-100 shadow-sm mb-4">
-          <span className="w-2 h-2 rounded-full bg-[#EF4F5F] animate-pulse"></span>
+          <span className="w-2 h-2 rounded-full bg-[#EF4F5F] animate-pulse" />
           <span className="text-[11px] font-semibold tracking-widest text-[#EF4F5F] uppercase">
             Trending Now
           </span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-gray-900 leading-tight">
-          Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EF4F5F] to-[#C41E3A]">Collection</span>
+          Featured{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EF4F5F] to-[#C41E3A]">
+            Collection
+          </span>
         </h2>
 
         <p className="mt-4 text-sm sm:text-base text-gray-500">
-          Discover our most popular cleaning essentials trusted by hotels & businesses.
+          Discover our most popular cleaning essentials trusted by hotels &amp;
+          businesses.
         </p>
       </div>
 
@@ -903,11 +925,8 @@ const randomProducts = useMemo(() => {
       </button>
     </div>
 
-
     {/* ================= SLIDER ================= */}
-
-    <div className="relative">
-
+    <div className="relative min-w-0">
       {/* LEFT FADE */}
       <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
 
@@ -915,62 +934,59 @@ const randomProducts = useMemo(() => {
       <div className="absolute right-0 top-0 bottom-0 w-14 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
       {/* SCROLL CONTAINER */}
-      <div className="
-  flex gap-6 overflow-x-auto pb-10 pt-4 mx-4
-  snap-x snap-mandatory
-  scrollbar-hide
-  items-stretch
-">
-
-
+      <div
+        ref={featuredSliderRef}
+        dir="ltr"
+        style={{ overflowAnchor: "none" }}
+        className="
+          flex gap-6 overflow-x-auto pb-10 pt-4 px-4
+          snap-x snap-mandatory scroll-pl-4
+          scrollbar-hide
+          items-stretch
+        "
+      >
         {/* PRODUCTS */}
         {products.slice(0, 12).map((product) => (
-  <div
-    key={product._id}
-    className="
-      w-[240px]
-      sm:w-[260px]
-      md:w-[270px]
-      flex-shrink-0
-      snap-start
-      h-full
-      transition-transform duration-300
-      hover:-translate-y-1
-    "
-  >
-    <QuickProductCard product={product} />
-  </div>
-))}
-
+          <div
+            key={product._id}
+            className="
+              w-[240px]
+              sm:w-[260px]
+              md:w-[270px]
+              flex-shrink-0
+              snap-start
+              h-full
+              transition-transform duration-300
+              hover:-translate-y-1
+            "
+          >
+            <QuickProductCard product={product} />
+          </div>
+        ))}
 
         {/* VIEW ALL CARD */}
         <div className="w-[240px] sm:w-[260px] md:w-[270px] flex-shrink-0 snap-start h-full">
-  <button
-    onClick={() => (window.location.href = "/Products")}
-    className="
-      h-full min-h-[420px] w-full
-      rounded-2xl
-      border-2 border-dashed border-red-200
-      flex flex-col items-center justify-center gap-3
-      text-[#EF4F5F]
-      font-semibold
-      hover:bg-red-50
-      transition
-    "
-  >
-    <ArrowRight className="w-7 h-7" />
-    View All
-  </button>
-</div>
-
-
+          <button
+            onClick={() => (window.location.href = "/Products")}
+            className="
+              h-full min-h-[420px] w-full
+              rounded-2xl
+              border-2 border-dashed border-red-200
+              flex flex-col items-center justify-center gap-3
+              text-[#EF4F5F]
+              font-semibold
+              hover:bg-red-50
+              transition
+            "
+          >
+            <ArrowRight className="w-7 h-7" />
+            View All
+          </button>
+        </div>
       </div>
-
     </div>
-
   </div>
 </section>
-
 
 
       {/* Housekeeping Products */}

@@ -85,12 +85,12 @@ const [mobileCatsOpen, setMobileCatsOpen] = useState(false);
           <span className="hidden md:block font-medium">
             Welcome to Vijay Agencies — Trusted Wholesale Supplier for Hotels & Restaurants in Jaipur!
           </span>
-          <div className="flex gap-4 text-[11px] md:text-xs opacity-90">
+          {/* <div className="flex gap-4 text-[11px] md:text-xs opacity-90">
             <Link href="/track">Track Order</Link>
             <Link href="/about">About</Link>
             <Link href="/contact-us">Contact</Link>
             <Link href="/faq">FAQ</Link>
-          </div>
+          </div> */}
         </div>
       </div>
 
