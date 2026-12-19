@@ -24,6 +24,7 @@ const nextConfig = {
       "5.imimg.com",
       "www.bbassets.com",
       "hotelvaluemart.com",
+      "jadeconsumer.com",
     ],
   },
 

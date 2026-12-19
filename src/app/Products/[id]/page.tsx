@@ -1,6 +1,7 @@
 // app/products/[id]/page.tsx
 import React from "react";
 import ProductDetailClient from "@/components/ProductDetailClient";
+import MobileBackBar from "@/components/MobileBackBar";
 
 type Params = { id: string };
 
@@ -37,6 +38,10 @@ export default async function ProductPage({ params }: { params: Params }) {
     );
   }
 
-  // Pass product to the client component (serializable)
-  return <ProductDetailClient product={product} />;
+  return (
+    <>
+      <MobileBackBar title={product.title} />
+      <ProductDetailClient product={product} />
+    </>
+  );
 }
